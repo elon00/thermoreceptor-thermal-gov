@@ -1,12 +1,9 @@
+-- Grounded in thermoreceptor-thermal-gov (contracts/QmoosaLaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def thermoreceptor_thermal_govUnitCostWei : Nat := 100000
+def thermoreceptor_thermal_govMaxCap : Nat := 10000
+def thermoreceptor_thermal_govDecimals : Nat := 18
+inductive ThermoreceptorThermalGovErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
